@@ -1,0 +1,96 @@
+@model rent_a_car.ViewModels.RegisterVm
+@{
+    ViewData["Title"] = "Kayıt";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Kayıt Ol</h3>
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" type="number" inputmode="numeric" placeholder="05xxxxxxxxx" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" id="PasswordInput" minlength="6" oninput="checkPasswordLen()" />
+                            <div id="pwLenHint" class="text-danger small mt-1" style="display:none;">Şifre en az 6 karakter olmalı.</div>
+                            <div id="pwRuleHint" class="text-danger small" style="display:none;">Şifre en az 1 harf ve 1 rakam içermelidir.</div>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Robot Değilim</label>
+                            <div class="input-group">
+                                <span class="input-group-text">@ViewBag.CaptchaQuestion</span>
+                                <input asp-for="CaptchaAnswer" class="form-control" type="number" inputmode="numeric" placeholder="Sonuç" />
+                            </div>
+                            <span asp-validation-for="CaptchaAnswer" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3 w-100" type="submit">Kayıt Ol</button>
+                </form>
+
+                <div class="mt-3 small">
+                    Zaten hesabın var mı? <a asp-action="Login">Giriş Yap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function checkPasswordLen() {
+            const input = document.getElementById("PasswordInput");
+            const hint = document.getElementById("pwLenHint");
+            const ruleHint = document.getElementById("pwRuleHint");
+            if (!input || !hint) return;
+            const len = (input.value || "").length;
+            const val = (input.value || "");
+            const hasLetter = /[A-Za-z]/.test(val);
+            const hasDigit = /\d/.test(val);
+            // While typing: show warning if 1-5 chars
+            if (len > 0 && len < 6) {
+                hint.style.display = "block";
+            } else {
+                hint.style.display = "none";
+            }
+            if (ruleHint) {
+                if (val.length > 0 && (!(hasLetter && hasDigit))) ruleHint.style.display = "block";
+                else ruleHint.style.display = "none";
+            }
+        }
+        // On page load, in case browser auto-fills
+        document.addEventListener("DOMContentLoaded", checkPasswordLen);
+    </script>
+}
+

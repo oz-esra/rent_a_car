@@ -1,0 +1,43 @@
+@model List<rent_a_car.Models.Rental>
+@{
+    ViewData["Title"] = "Kiralamalarım";
+    var pastCount = (int)(ViewBag.PastCount ?? 0);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">Kiralamalarım</h2>
+    <a class="btn btn-outline-primary" asp-action="Past">Geçmiş (@pastCount)</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Aktif kiralamanız yok.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var r in Model)
+        {
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold">@r.Vehicle?.Brand @r.Vehicle?.Model</h5>
+                        <div class="small text-muted mb-2">@r.PickupDateTime.ToString("dd.MM.yyyy HH:mm") → @r.DropoffDateTime.ToString("dd.MM.yyyy HH:mm")</div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div><strong>@r.TotalAmount.ToString("0") ₺</strong></div>
+                                <div class="small">@r.PickupLocation → @r.DropoffLocation</div>
+                            </div>
+                            <form asp-action="Cancel" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button class="btn btn-outline-danger btn-sm" type="submit" onclick="return confirm('İptal edilsin mi? Ücret iadesi olmayacaktır.')">İptal</button>
+                            </form>
+                        </div>
+                        <div class="small text-muted mt-2">Durum: <span class="badge bg-success">Onaylandı</span></div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

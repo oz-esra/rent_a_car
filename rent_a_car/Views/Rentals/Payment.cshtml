@@ -1,0 +1,70 @@
+@model rent_a_car.ViewModels.PaymentVm
+@{
+    ViewData["Title"] = "Ödeme";
+    var vehicleName = TempData["VehicleName"] as string;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-2">Ödeme</h3>
+                <p class="text-muted mb-4">Araç: <strong>@(vehicleName ?? "")</strong></p>
+
+                <div class="alert alert-info">Toplam Tutar: <strong>@Model.TotalAmount.ToString("0") ₺</strong></div>
+
+                <form asp-action="Payment" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Kiralama bilgileri hidden -->
+                    <input type="hidden" asp-for="VehicleId" />
+                    <input type="hidden" asp-for="PickupLocation" />
+                    <input type="hidden" asp-for="DropoffLocation" />
+                    <input type="hidden" asp-for="PickupDateTime" />
+                    <input type="hidden" asp-for="DropoffDateTime" />
+                    <input type="hidden" asp-for="TotalAmount" />
+
+                    <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kart Sahibi</label>
+                        <input class="form-control" asp-for="CardholderName" placeholder="Ad Soyad" />
+                        <span class="text-danger" asp-validation-for="CardholderName"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kart Numarası</label>
+                        <input class="form-control" asp-for="CardNumber" inputmode="numeric" placeholder="Sadece rakam" />
+                        <span class="text-danger" asp-validation-for="CardNumber"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Son Kullanma (Ay/Yıl)</label>
+                            <!-- input type=month -> sadece ay/yıl seçtirtir -->
+                            <input class="form-control" asp-for="ExpiryMonthYear" type="month" />
+                            <span class="text-danger" asp-validation-for="ExpiryMonthYear"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">CVV</label>
+                            <input class="form-control" asp-for="Cvv" inputmode="numeric" placeholder="123" />
+                            <span class="text-danger" asp-validation-for="Cvv"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" asp-for="SaveCard" />
+                        <label class="form-check-label">Bu kartı kaydet (sadece son 4 hane + ay/yıl)</label>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-4">Ödemeyi Tamamla ve Kirala</button>
+                    <p class="small text-muted mt-2 mb-0">Demo: Ödeme entegrasyonu yok, işlem "başarılı" kabul edilir.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

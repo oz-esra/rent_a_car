@@ -1,0 +1,73 @@
+@model rent_a_car.Models.Vehicle
+@{
+    ViewData["Title"] = "Araç Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Araç Düzenle</h3>
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Marka</label>
+                            <input class="form-control" asp-for="Brand" />
+                            <span class="text-danger" asp-validation-for="Brand"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Model</label>
+                            <input class="form-control" asp-for="Model" />
+                            <span class="text-danger" asp-validation-for="Model"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tip</label>
+                            <input class="form-control" asp-for="Type" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Renk</label>
+                            <input class="form-control" asp-for="Color" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Yakıt</label>
+                            <input class="form-control" asp-for="Fuel" placeholder="gasoline/diesel/hybrid" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Vites</label>
+                            <input class="form-control" asp-for="Gear" placeholder="manual/auto" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Model Yılı</label>
+                            <input class="form-control" asp-for="Year" type="number" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Günlük Fiyat</label>
+                            <input class="form-control" asp-for="DailyPrice" type="number" step="0.01" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Görsel URL</label>
+                            <input class="form-control" asp-for="ImageUrl" />
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" asp-for="IsActive" />
+                                <label class="form-check-label">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-primary" type="submit">Kaydet</button>
+                        <a class="btn btn-outline-secondary" asp-action="Index">Geri</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

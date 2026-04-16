@@ -1,0 +1,36 @@
+@model List<rent_a_car.Models.Rental>
+@{
+    ViewData["Title"] = "Geçmiş Kiralamalar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">Geçmiş Kiralamalar</h2>
+    <a class="btn btn-outline-primary" asp-action="MyRentals">Aktif Kiralamalar</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz geçmiş kiralamanız yok.</div>
+}
+else
+{
+    <div class="row g-3">
+    @foreach (var r in Model)
+    {
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="fw-bold mb-1">@r.Vehicle?.Brand @r.Vehicle?.Model</h5>
+                            <div class="small text-muted">@r.PickupDateTime:g → @r.DropoffDateTime:g</div>
+                            <div class="small">Tutar: <strong>@r.TotalAmount.ToString("0") ₺</strong></div>
+                        </div>
+                        <span class="badge bg-secondary">Tamamlandı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}

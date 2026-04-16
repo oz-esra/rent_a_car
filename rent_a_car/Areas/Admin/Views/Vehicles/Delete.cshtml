@@ -1,0 +1,28 @@
+@model rent_a_car.Models.Vehicle
+@{
+    ViewData["Title"] = "Araç Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Araç Sil</h3>
+                <p>Bu aracı pasif yapmak üzeresiniz (tamamen silinmez). Devam edilsin mi?</p>
+                <ul>
+                    <li><strong>@Model.Brand @Model.Model</strong> (@Model.Year)</li>
+                    <li>Fiyat: @Model.DailyPrice ₺/gün</li>
+                </ul>
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-danger" type="submit">Pasif Yap</button>
+                        <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

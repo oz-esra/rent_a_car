@@ -1,0 +1,61 @@
+@model rent_a_car.ViewModels.RentCreateVm
+@{
+    ViewData["Title"] = "Kiralama";
+    var vehicle = ViewBag.Vehicle as rent_a_car.Models.Vehicle;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Kiralama Formu</h3>
+                @if (vehicle != null)
+                {
+                    <p class="mb-4 text-muted">Seçilen araç: <strong>@vehicle.Brand @vehicle.Model</strong> (Günlük: <strong>@vehicle.DailyPrice ₺</strong>)</p>
+                }
+
+                <form asp-action="Rent" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="VehicleId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Alış Yeri</label>
+                            <select class="form-select" asp-for="PickupLocation">
+                                <option value="ADA">Adana Havalimanı</option>
+                                <option value="SEYHAN">Seyhan Ofis</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">İade Yeri</label>
+                            <select class="form-select" asp-for="DropoffLocation">
+                                <option value="ADA">Adana Havalimanı</option>
+                                <option value="SEYHAN">Seyhan Ofis</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Alış Tarihi / Saati</label>
+                            <input class="form-control" type="datetime-local" asp-for="PickupDateTime" />
+                            <span class="text-danger" asp-validation-for="PickupDateTime"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">İade Tarihi / Saati</label>
+                            <input class="form-control" type="datetime-local" asp-for="DropoffDateTime" />
+                            <span class="text-danger" asp-validation-for="DropoffDateTime"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <a class="btn btn-outline-secondary" asp-controller="Vehicles" asp-action="Details" asp-route-id="@Model.VehicleId">Geri</a>
+                        <button class="btn btn-primary" type="submit">Ödemeye Geç</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

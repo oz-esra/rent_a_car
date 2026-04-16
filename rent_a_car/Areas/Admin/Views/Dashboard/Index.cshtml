@@ -1,0 +1,259 @@
+@model rent_a_car.ViewModels.AdminDashboardVm
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-0">Admin Panel</h2>
+        <div class="text-muted">Araçlar, kiralama işlemleri ve özet metrikler</div>
+    </div>
+    <div class="d-flex gap-2 mt-2 mt-md-0">
+        <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Vehicles" asp-action="Index"><i class="fas fa-car me-2"></i>Araçlar</a>
+        <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Rentals" asp-action="Index"><i class="fas fa-file-contract me-2"></i>Kiralamalar</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted">Aktif Araç</div>
+                        <div class="display-6 fw-bold">@Model.ActiveVehicles</div>
+                    </div>
+                    <i class="fas fa-car fa-2x text-muted"></i>
+                </div>
+                <a class="btn btn-sm btn-primary mt-3" asp-area="Admin" asp-controller="Vehicles" asp-action="Index">Araçları Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted">Toplam Kiralama</div>
+                        <div class="display-6 fw-bold">@Model.TotalRentals</div>
+                    </div>
+                    <i class="fas fa-file-contract fa-2x text-muted"></i>
+                </div>
+                <a class="btn btn-sm btn-primary mt-3" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Kiralamaları Gör</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted">Aktif Kiralama</div>
+                        <div class="display-6 fw-bold">@Model.ActiveRentals</div>
+                    </div>
+                    <i class="fas fa-circle-check fa-2x text-muted"></i>
+                </div>
+                <a class="btn btn-sm btn-outline-primary mt-3" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Detay</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted">Bugün Teslim</div>
+                        <div class="display-6 fw-bold">@Model.DueToday</div>
+                    </div>
+                    <i class="fas fa-calendar-day fa-2x text-muted"></i>
+                </div>
+                <a class="btn btn-sm btn-outline-primary mt-3" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Liste</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center admin-card-header">
+                <div class="fw-semibold"><i class="fas fa-key me-2"></i>Aktif Kiralamalar (Şu an / yaklaşan)</div>
+                <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Tüm Kiralamalar</a>
+            </div>
+            <div class="card-body">
+                @if (Model.ActiveRentalList?.Any() == true)
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                            <tr>
+                                <th>Araç</th>
+                                <th>Kullanıcı</th>
+                                <th>Alış</th>
+                                <th>Teslim</th>
+                                <th class="text-end">Tutar</th>
+                                <th class="text-end">İşlem</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var r in Model.ActiveRentalList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@r.Vehicle?.Brand @r.Vehicle?.Model</div>
+                                        <div class="text-muted small">@r.Vehicle?.Type • @r.Vehicle?.Fuel • @r.Vehicle?.Gear • @r.Vehicle?.Year</div>
+                                    </td>
+                                    <td>
+                                        @{
+                                            var fullName = $"{r.User?.FirstName} {r.User?.LastName}".Trim();
+                                            if (string.IsNullOrWhiteSpace(fullName))
+                                            {
+                                                fullName = r.User?.Email ?? "-";
+                                            }
+                                        }
+                                        <div class="fw-semibold">@fullName</div>
+                                        <div class="text-muted small">@r.User?.Email</div>
+                                    </td>
+                                    <td>
+                                        <div>@r.PickupDateTime.ToString("dd.MM.yyyy")</div>
+                                        <div class="text-muted small">@r.PickupDateTime.ToString("HH:mm") • @r.PickupLocation</div>
+                                    </td>
+                                    <td>
+                                        <div>@r.DropoffDateTime.ToString("dd.MM.yyyy")</div>
+                                        <div class="text-muted small">@r.DropoffDateTime.ToString("HH:mm") • @r.DropoffLocation</div>
+                                    </td>
+                                    <td class="text-end fw-semibold">@r.TotalAmount.ToString("0.00") ₺</td>
+                                    <td class="text-end">
+                                        <form asp-area="Admin" asp-controller="Rentals" asp-action="MarkCancelled" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@r.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bu kiralamayı iptal etmek istiyor musunuz?');">
+                                                İptal Et
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-muted">Aktif kiralama bulunamadı.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center admin-card-header">
+                <div class="fw-semibold"><i class="fas fa-clock-rotate-left me-2"></i>Son Kiralamalar</div>
+                <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Hepsini Gör</a>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentRentalList?.Any() == true)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                            <tr>
+                                <th>Araç</th>
+                                <th>Durum</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var r in Model.RecentRentalList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@r.Vehicle?.Brand @r.Vehicle?.Model</div>
+                                        <div class="text-muted small">@r.User?.Email</div>
+                                        <div class="text-muted small">@r.PickupDateTime.ToString("dd.MM") - @r.DropoffDateTime.ToString("dd.MM")</div>
+                                    </td>
+                                    <td>
+                                        @if (r.Status == rent_a_car.Models.RentalStatus.Confirmed)
+                                        {
+                                            <span class="badge text-bg-success">Onaylı</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge text-bg-danger">İptal</span>
+                                        }
+                                    </td>
+                                    <td class="text-end fw-semibold">@r.TotalAmount.ToString("0.00") ₺</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-muted">Henüz kiralama yok.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-header d-flex justify-content-between align-items-center admin-card-header">
+        <div class="fw-semibold"><i class="fas fa-car-side me-2"></i>Araçlar (Son eklenenler)</div>
+        <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="Vehicles" asp-action="Index">Araçları Yönet</a>
+    </div>
+    <div class="card-body">
+        @if (Model.RecentVehicles?.Any() == true)
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Araç</th>
+                        <th>Tip</th>
+                        <th>Yakıt / Vites</th>
+                        <th class="text-end">Günlük</th>
+                        <th class="text-end">Durum</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var v in Model.RecentVehicles)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@v.Brand @v.Model (@v.Year)</div>
+                                <div class="text-muted small">ID: @v.Id • @v.Color</div>
+                            </td>
+                            <td>@v.Type</td>
+                            <td>@v.Fuel / @v.Gear</td>
+                            <td class="text-end fw-semibold">@v.DailyPrice.ToString("0.00") ₺</td>
+                            <td class="text-end">
+                                @if (v.IsActive)
+                                {
+                                    <span class="badge text-bg-success">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-secondary">Pasif</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-muted">Araç bulunamadı.</div>
+        }
+    </div>
+</div>
+
+</div>

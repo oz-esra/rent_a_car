@@ -1,0 +1,84 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* ---------- EasyRent Theme (light/dark) ---------- */
+:root{
+  --bg-main:#ffffff;
+  --text-main:#111827;
+  --card-bg:#ffffff;
+  --border:#e5e7eb;
+}
+
+body[data-theme='dark']{
+  --bg-main:#0b1220;
+  --text-main:#e5e7eb;
+  --card-bg:#111827;
+  --border:#243041;
+}
+
+body{
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.navbar .nav-link, .navbar .navbar-brand { color: var(--text-main) !important; }
+.navbar .nav-link:hover { opacity: .85; }
+
+.card{ background: var(--card-bg); color: var(--text-main); border-color: var(--border); }
+.table{ color: var(--text-main); }
+.table thead th{ color: var(--text-main); }
+
+.card, .list-group-item, .modal-content{
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.nav-link, .navbar-brand{ color: var(--text-main) !important; }
+
+/* Form alanlarında okunurluk */
+input, select, textarea{
+  color: var(--text-main) !important;
+  background-color: var(--card-bg) !important;
+  border-color: var(--border) !important;
+}
+
+.text-muted{ opacity: .85; }
+
+/* ---------- Admin Dashboard polish ---------- */
+.admin-dashboard .card-header{
+  background: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-dashboard .stat-card{
+  border: 1px solid var(--border);
+}
+
+.admin-dashboard .table{
+  margin-bottom: 0;
+}
+
+.admin-dashboard .badge{
+  font-weight: 600;
+}

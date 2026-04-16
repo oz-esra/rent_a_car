@@ -1,0 +1,36 @@
+@model rent_a_car.Models.Vehicle
+@{
+    ViewData["Title"] = "Araç Detay";
+}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <img class="card-img-top" src="@(Model.ImageUrl ?? "https://placehold.co/1200x700?text=Vehicle")" alt="@Model.Brand @Model.Model" style="object-fit:cover; max-height:360px" />
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="fw-bold">@Model.Brand @Model.Model</h2>
+                <p class="text-muted mb-3">@Model.Type • @Model.Year</p>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><div class="border rounded p-2">Yakıt: <strong>@Model.Fuel</strong></div></div>
+                    <div class="col-6"><div class="border rounded p-2">Vites: <strong>@Model.Gear</strong></div></div>
+                    <div class="col-6"><div class="border rounded p-2">Renk: <strong>@Model.Color</strong></div></div>
+                    <div class="col-6"><div class="border rounded p-2">Fiyat: <strong>@Model.DailyPrice ₺/gün</strong></div></div>
+                </div>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-primary" asp-controller="Rentals" asp-action="Rent" asp-route-vehicleId="@Model.Id">Kirala</a>
+                }
+                else
+                {
+                    <div class="alert alert-info">Kiralama için önce giriş yapmalısın.</div>
+                    <a class="btn btn-primary" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details","Vehicles", new { id = Model.Id })">Giriş Yap</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
